@@ -44,14 +44,14 @@ def scrape(domain: str) -> str:
         "https://api.firecrawl.dev/v2/scrape",
         json.dumps({"url": f"https://{domain}", "formats": ["markdown"], "onlyMainContent": True}).encode(),
         {"content-type": "application/json", "authorization": f"Bearer {os.environ['FIRECRAWL_API_KEY']}"})
-    for attempt in range(6):
+    for _ in range(12):
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 return json.load(response)["data"]["markdown"]
         except urllib.error.HTTPError as error:
             if error.code != 429:
                 raise
-            time.sleep(20 * (attempt + 1))
+            time.sleep(15)
     raise RuntimeError(f"{domain}: rate limited")
 
 
