@@ -1,0 +1,92 @@
+{
+  "strategy": [
+    {
+      "name": "Generic advice",
+      "flagged_content": [
+        "A strategy memo whose diagnosis or actions would fit almost any company unchanged, such as 'increase brand awareness', 'leverage social media', 'create engaging content' or 'optimize the funnel', with no reference to this company's product, its customers or the facts in the brief.",
+        "Actions described only as a channel or a tactic category (for example 'content marketing', 'SEO', 'email campaigns') without saying what will be made, for whom and about what."
+      ],
+      "allowed_content": [
+        "A diagnosis that names a specific obstacle tied to this company's product, customers, pricing or competitors as the brief describes them.",
+        "Actions that state a concrete deliverable, the audience it is for and the product capability or fact from the brief it is built on."
+      ]
+    },
+    {
+      "name": "No real tradeoff",
+      "flagged_content": [
+        "A 'Not doing' section that only repeats constraints the brief already imposes, such as a banned channel or the budget limit.",
+        "A 'Not doing' section that rejects options no reasonable marketer would consider for this company, or that hedges every rejection so nothing is actually ruled out.",
+        "A memo that tries to pursue every segment, every channel or every goal at once and gives up nothing."
+      ],
+      "allowed_content": [
+        "A 'Not doing' section that turns down plausible, attractive options for this company and gives a reason tied to the goal, the segment or the budget."
+      ]
+    },
+    {
+      "name": "Invented evidence",
+      "flagged_content": [
+        "A statistic, percentage, market size, growth rate, survey result, benchmark or customer count that does not appear in the brief, presented as fact.",
+        "A named customer, partner, award, press mention or case study that does not appear in the brief.",
+        "A current baseline for the metric stated as a number when the brief gives none."
+      ],
+      "allowed_content": [
+        "Numbers that are the memo's own decisions: budget allocations, targets, timelines, team sizes and the size range that defines the chosen segment.",
+        "Facts, names and numbers that appear in the brief.",
+        "A baseline written as 'unknown' when the brief does not give one."
+      ]
+    },
+    {
+      "name": "Unfocused segment",
+      "flagged_content": [
+        "A Segment section that names several unrelated customer groups, or a group so broad it excludes almost no one, such as 'businesses of all sizes', 'SMBs and enterprises' or 'anyone who shops online'."
+      ],
+      "allowed_content": [
+        "A Segment section that names one group and describes it by role, company type, situation or behaviour precisely enough that a marketer could build a list of its members."
+      ]
+    },
+    {
+      "name": "Diagnosis and actions do not connect",
+      "flagged_content": [
+        "A diagnosis that only restates the goal as a problem, for example 'conversion is too low' when the goal is to raise conversion, without saying why.",
+        "Actions that do not address the obstacle the diagnosis names, or that serve a different segment from the one the memo chose.",
+        "A positioning sentence that names a competitor but gives no reason the chosen segment would prefer this company."
+      ],
+      "allowed_content": [
+        "A diagnosis that explains a cause, followed by actions that each remove or work around that cause for the chosen segment."
+      ]
+    },
+    {
+      "name": "Breaks the brief's limits",
+      "flagged_content": [
+        "Actions that use a channel or tactic the brief's constraints forbid, including under another name.",
+        "Actions whose amounts add up to more than the brief's budget, or more actions than the brief's action limit.",
+        "A metric deadline later than the brief's timeframe."
+      ],
+      "allowed_content": [
+        "Mentioning a forbidden channel only to say it will not be used.",
+        "Spending less than the full budget."
+      ]
+    },
+    {
+      "name": "Vanity metric",
+      "flagged_content": [
+        "A Metric section whose measure does not show progress on the brief's goal, such as impressions, followers, likes or website visits when the goal is revenue, conversion, pipeline or retention.",
+        "A Metric section with no numeric target or no deadline."
+      ],
+      "allowed_content": [
+        "A single measure that moves when the goal is achieved, with a numeric target and a month by which it is reached."
+      ]
+    },
+    {
+      "name": "Hype",
+      "flagged_content": [
+        "Unsupported superlatives or promotional language about the company in the memo, such as 'revolutionary', 'best-in-class', 'game-changing', 'world-leading' or 'cutting-edge', that the brief does not state.",
+        "Promises of guaranteed results."
+      ],
+      "allowed_content": [
+        "Plain statements of what the product does, taken from the brief.",
+        "Quoting a claim that appears in the brief's known facts."
+      ]
+    }
+  ]
+}
