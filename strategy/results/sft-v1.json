@@ -1,0 +1,31 @@
+{
+  "model": "tuned",
+  "briefs": 185,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "mean": {
+    "all_checks": 0.4865,
+    "mean_score": 0.9425,
+    "json": 0.9964,
+    "shape": 0.9964,
+    "limits": 0.7387,
+    "shares": 0.9928,
+    "funnel": 0.9495,
+    "barrier_mix": 0.9946,
+    "core_offer": 0.991,
+    "competitor": 0.9441,
+    "grounded": 0.9784,
+    "plain_words": 0.9243,
+    "questions": 0.991,
+    "ads": 0.8216,
+    "alternatives": 0.9333
+  },
+  "per_seed_all_checks": {
+    "0": 0.4919,
+    "1": 0.4811,
+    "2": 0.4865
+  }
+}
