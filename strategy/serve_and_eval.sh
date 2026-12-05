@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Serve a model on vLLM, optionally with a LoRA adapter, and score it with evaluate.py.
-#   bash strategy/serve_and_eval.sh MODEL BRIEFS OUTPUT_DIR [ADAPTER]     (SEEDS="0 1 2" by default)
+#   bash strategy/serve_and_eval.sh MODEL BRIEFS OUTPUT_DIR [ADAPTER]     (SEEDS="0 1 2" by default, LIMIT caps the briefs)
 set -euo pipefail
 model=$1; briefs=$2; output=$3; adapter=${4:-}
 here=$(cd "$(dirname "$0")" && pwd)
@@ -19,4 +19,4 @@ until python3 -c "import urllib.request; urllib.request.urlopen('http://localhos
 done
 # shellcheck disable=SC2086
 python3 "$here/evaluate.py" --model "$served" --base-url http://localhost:8000/v1 --briefs "$briefs" \
-  --output "$output" --seeds ${SEEDS:-0 1 2}
+  --output "$output" --seeds ${SEEDS:-0 1 2} ${LIMIT:+--limit $LIMIT}
