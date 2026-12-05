@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "briefs": 100,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "mean": {
+    "all_checks": 0,
+    "mean_score": 0.7762,
+    "json": 1,
+    "shape": 0.6833,
+    "limits": 0.7033,
+    "shares": 0.8967,
+    "funnel": 0.88,
+    "barrier_mix": 1,
+    "core_offer": 0.96,
+    "competitor": 0.6933,
+    "grounded": 0.4867,
+    "plain_words": 0.7533,
+    "questions": 0.9933,
+    "ads": 0.04,
+    "alternatives": 1
+  },
+  "per_seed_all_checks": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+  }
+}
