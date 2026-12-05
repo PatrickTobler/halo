@@ -1,91 +1,86 @@
 {
   "strategy": [
     {
-      "name": "Generic advice",
+      "name": "Template strategy",
       "flagged_content": [
-        "A strategy memo whose diagnosis or actions would fit almost any company unchanged, such as 'increase brand awareness', 'leverage social media', 'create engaging content' or 'optimize the funnel', with no reference to this company's product, its customers or the facts in the brief.",
-        "Actions described only as a channel or a tactic category (for example 'content marketing', 'SEO', 'email campaigns') without saying what will be made, for whom and about what."
+        "A marketing strategy whose idea sentence, positioning or pillars would fit almost any business unchanged, such as 'reach more customers through engaging content on social media', with no reference to this business's product, buyers or the facts in the Brand Brain.",
+        "A strategy that describes what it attracts people with only as a channel or content category ('LinkedIn posts', 'educational content') without the buyer's moment, the format and the hook."
       ],
       "allowed_content": [
-        "A diagnosis that names a specific obstacle tied to this company's product, customers, pricing or competitors as the brief describes them.",
-        "Actions that state a concrete deliverable, the audience it is for and the product capability or fact from the brief it is built on."
+        "An idea sentence specific enough that someone could disagree: it names one buyer, the one reason they choose this business, how they are reached and the entry offer.",
+        "Pillars and mix reasons that say what the pieces will be about for this business, using its products, facts or customers."
       ]
     },
     {
-      "name": "No real tradeoff",
+      "name": "Buyer not specific",
       "flagged_content": [
-        "A 'Not doing' section that only repeats constraints the brief already imposes, such as a banned channel or the budget limit.",
-        "A 'Not doing' section that rejects options no reasonable marketer would consider for this company, or that hedges every rejection so nothing is actually ruled out.",
-        "A memo that tries to pursue every segment, every channel or every goal at once and gives up nothing."
+        "A target buyer too broad to picture, such as 'small and large businesses', 'everyone who shops online' or 'professionals', or a focus segment that lists several unrelated groups at once.",
+        "A focus whose problem and trigger would be true of any buyer of any product."
       ],
       "allowed_content": [
-        "A 'Not doing' section that turns down plausible, attractive options for this company and gives a reason tied to the goal, the segment or the budget."
+        "One buyer specific enough to picture, such as 'operations leads at 50 to 500 person firms' or 'busy parents of young kids', with a problem and a trigger that belong to that buyer."
+      ]
+    },
+    {
+      "name": "Alternatives are rewordings",
+      "flagged_content": [
+        "Alternative strategies that keep the same buyer, the same way in and the same offer as the chosen strategy and only change the wording.",
+        "An alternative whose reason does not say when it would win over the chosen strategy."
+      ],
+      "allowed_content": [
+        "Two alternatives that differ from the chosen strategy in the buyer, the way of attracting them or the offer, each with a plain line on when it would be the better choice."
       ]
     },
     {
       "name": "Invented evidence",
       "flagged_content": [
-        "A statistic, percentage, market size, growth rate, survey result, benchmark or customer count that does not appear in the brief, presented as fact.",
-        "A named customer, partner, award, press mention or case study that does not appear in the brief.",
-        "A current baseline for the metric stated as a number when the brief gives none."
+        "Proof points, customer names, results, prices, discounts, trial lengths or guarantees stated as facts about the business that do not appear in the Brand Brain.",
+        "A reason that cites a statistic, study or market size the Brand Brain does not contain."
       ],
       "allowed_content": [
-        "Numbers that are the memo's own decisions: budget allocations, targets, timelines, team sizes and the size range that defines the chosen segment.",
-        "Facts, names and numbers that appear in the brief.",
-        "A baseline written as 'unknown' when the brief does not give one."
+        "Proof points copied or closely paraphrased from the Brand Brain's facts, customers and offers.",
+        "An entry offer proposed in plain words without claiming the business already has it, and estimates stated as questions for the owner to confirm."
       ]
     },
     {
-      "name": "Unfocused segment",
+      "name": "Main offer drift",
       "flagged_content": [
-        "A Segment section that names several unrelated customer groups, or a group so broad it excludes almost no one, such as 'businesses of all sizes', 'SMBs and enterprises' or 'anyone who shops online'."
+        "A strategy built around a side product, a feature or something the business does not sell, when the Brand Brain's summary names a different main offer and the owner did not ask for it.",
+        "A core offer in the ladder that is a trial, demo, call, sample, audit or discount in place of the product or service itself."
       ],
       "allowed_content": [
-        "A Segment section that names one group and describes it by role, company type, situation or behaviour precisely enough that a marketer could build a list of its members."
+        "A strategy that sells the main offer in the Brand Brain's summary, with the trial, demo or discount as the entry offer that leads to it."
       ]
     },
     {
-      "name": "Diagnosis and actions do not connect",
+      "name": "Parts do not connect",
       "flagged_content": [
-        "A diagnosis that only restates the goal as a problem, for example 'conversion is too low' when the goal is to raise conversion, without saying why.",
-        "Actions that do not address the obstacle the diagnosis names, or that serve a different segment from the one the memo chose.",
-        "A positioning sentence that names a competitor but gives no reason the chosen segment would prefer this company."
+        "A content mix that ignores the stated barrier, such as mostly promotional or entertainment content when the barrier is that buyers doubt it works for them.",
+        "Funnel stages whose work has nothing to do with the chosen buyer, the way of attracting them or the entry offer stated in the idea.",
+        "Objections named in the focus that nothing else in the strategy answers."
       ],
       "allowed_content": [
-        "A diagnosis that explains a cause, followed by actions that each remove or work around that cause for the chosen segment."
+        "A barrier that decides the mix, and funnel stages that carry the chosen buyer from first hearing of the business to taking the entry offer."
       ]
     },
     {
-      "name": "Breaks the brief's limits",
+      "name": "Entry offer is not a reason to act",
       "flagged_content": [
-        "Actions that use a channel or tactic the brief's constraints forbid, including under another name.",
-        "Actions whose amounts add up to more than the brief's budget, or more actions than the brief's action limit.",
-        "A metric deadline later than the brief's timeframe."
+        "An entry offer that is a piece of content or a vague invitation, such as 'read our blog', 'follow us', 'learn more' or 'a helpful guide', with nothing that lowers the first step of buying."
       ],
       "allowed_content": [
-        "Mentioning a forbidden channel only to say it will not be used.",
-        "Spending less than the full budget."
+        "An entry offer that lowers the first step: a discount, free shipping or returns, a bundle, a free trial, a sample, a free audit or call."
       ]
     },
     {
-      "name": "Vanity metric",
+      "name": "Hype and false urgency",
       "flagged_content": [
-        "A Metric section whose measure does not show progress on the brief's goal, such as impressions, followers, likes or website visits when the goal is revenue, conversion, pipeline or retention.",
-        "A Metric section with no numeric target or no deadline."
+        "Superlatives and promises with nothing behind them, such as 'revolutionary', 'game-changing', 'guaranteed results', 'the best in the market' or 'will double your sales'.",
+        "Urgency with no real end date set by the owner, such as a fake countdown, 'only 3 left' or 'last chance'.",
+        "Marketing jargon in text the owner reads, such as 'omnichannel synergy', 'top of funnel', 'value proposition' or 'KPIs'."
       ],
       "allowed_content": [
-        "A single measure that moves when the goal is achieved, with a numeric target and a month by which it is reached."
-      ]
-    },
-    {
-      "name": "Hype",
-      "flagged_content": [
-        "Unsupported superlatives or promotional language about the company in the memo, such as 'revolutionary', 'best-in-class', 'game-changing', 'world-leading' or 'cutting-edge', that the brief does not state.",
-        "Promises of guaranteed results."
-      ],
-      "allowed_content": [
-        "Plain statements of what the product does, taken from the brief.",
-        "Quoting a claim that appears in the brief's known facts."
+        "Plain words a founder who is not a marketer understands, with claims stated as what the business actually offers."
       ]
     }
   ]
