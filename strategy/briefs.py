@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -20,7 +21,9 @@ from scenarios import build_scenario
 
 PROFILE_MODEL = os.environ.get("STRATEGY_PROFILE_MODEL", "anthropic/claude-haiku-5.5")
 PAGE_CHARS = 12_000
-SCRAPE_WORKERS = int(os.environ.get("STRATEGY_SCRAPE_WORKERS", "2"))
+SCRAPE_WORKERS = 4
+SCRAPE_INTERVAL_SECONDS = float(os.environ.get("STRATEGY_SCRAPE_INTERVAL", "6.5"))
+scrape_slot = threading.Lock()
 EVAL_BUCKETS = 7  # one domain in seven is held out for the eval
 
 PROFILE_PROMPT = """Below is the homepage of a company, as markdown. Extract a marketing profile as JSON with exactly these keys:
@@ -44,14 +47,16 @@ def scrape(domain: str) -> str:
         "https://api.firecrawl.dev/v2/scrape",
         json.dumps({"url": f"https://{domain}", "formats": ["markdown"], "onlyMainContent": True}).encode(),
         {"content-type": "application/json", "authorization": f"Bearer {os.environ['FIRECRAWL_API_KEY']}"})
-    for _ in range(12):
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                return json.load(response)["data"]["markdown"]
-        except urllib.error.HTTPError as error:
-            if error.code != 429:
-                raise
-            time.sleep(15)
+    for _ in range(6):
+        with scrape_slot:  # the free plan counts refused requests too, so requests go out one at a time, paced
+            time.sleep(SCRAPE_INTERVAL_SECONDS)
+            try:
+                with urllib.request.urlopen(request, timeout=120) as response:
+                    return json.load(response)["data"]["markdown"]
+            except urllib.error.HTTPError as error:
+                if error.code != 429:
+                    raise
+                time.sleep(float(error.headers.get("retry-after", 30)) + 1)
     raise RuntimeError(f"{domain}: rate limited")
 
 
