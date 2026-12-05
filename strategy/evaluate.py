@@ -18,7 +18,7 @@ from llm import chat, map_concurrent
 from prompt import build_messages
 
 TEMPERATURE = 0.7
-MAX_TOKENS = 700
+MAX_TOKENS = 1500
 
 
 def evaluate(model: str, base_url: str, api_key: str, briefs: list[dict[str, Any]], seed: int,
@@ -36,8 +36,8 @@ def evaluate(model: str, base_url: str, api_key: str, briefs: list[dict[str, Any
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, float]:
     summary = {"all_checks": statistics.mean(all(row["checks"].values()) for row in rows),
-               "mean_score": statistics.mean(sum(row["checks"].values()) / len(CHECKS) for row in rows)}
-    summary |= {name: statistics.mean(row["checks"][name] for row in rows) for name in CHECKS}
+               "mean_score": statistics.mean(sum(row["checks"].values()) / len(row["checks"]) for row in rows)}
+    summary |= {name: statistics.mean(row["checks"][name] for row in rows) for name in ["json", *CHECKS]}
     return summary
 
 

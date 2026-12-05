@@ -16,7 +16,7 @@ from prompt import build_messages
 
 def sample(job: tuple[dict[str, Any], str, int]) -> dict[str, Any]:
     brief, model, index = job
-    memo = chat(model, build_messages(brief), temperature=0.9, max_tokens=900, seed=index)
+    memo = chat(model, build_messages(brief), temperature=0.9, max_tokens=2500, seed=index)
     return {"brief_id": brief["id"], "model": model, "sample": index, "memo": memo,
             "checks": check_memo(memo, brief)}
 
@@ -36,9 +36,9 @@ if __name__ == "__main__":
     jobs = [(brief, model, index) for brief in briefs for model in args.models for index in range(args.samples)
             if (brief["id"], model, index) not in done]
     with args.output.open("a") as sink:
-        for start in range(0, len(jobs), 32):
-            for row in map_concurrent(sample, jobs[start:start + 32], workers=16):
+        for start in range(0, len(jobs), 96):
+            for row in map_concurrent(sample, jobs[start:start + 96], workers=48):
                 if row:
                     sink.write(json.dumps(row, ensure_ascii=False) + "\n")
             sink.flush()
-            print(f"{min(start + 32, len(jobs))}/{len(jobs)}", flush=True)
+            print(f"{min(start + 96, len(jobs))}/{len(jobs)}", flush=True)
