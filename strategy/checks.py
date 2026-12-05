@@ -70,24 +70,41 @@ def check_shape(strategy: Strategy, brief: dict[str, Any]) -> bool:
             and all(item["approach"] in APPROACHES for item in strategy["mix"])
             and len(strategy["alternatives"]) == 2
             and 2 <= len(strategy["mix"]) <= 4 and 3 <= len(strategy["pillars"]) <= 5
-            and len(strategy["focus"]["objections"]) <= 3 and len(strategy["focus"]["where"]) <= 4
-            and len(strategy["offer"]["proof"]) <= 3 and 2 <= len(strategy["questions"]) <= 5)
+            and all(isinstance(items, list) and len(items) <= most for items, most in (
+                (strategy["focus"]["objections"], 3), (strategy["focus"]["where"], 4), (strategy["offer"]["proof"], 3)))
+            and 2 <= len(strategy["questions"]) <= 5)
+
+
+def over_limit(strategy: Strategy) -> list[str]:
+    """The fields that are empty or over their word limit, as the owner would be told."""
+    idea, focus, offer, ladder = strategy["idea"], strategy["focus"], strategy["offer"], strategy["ladder"]
+    limits = {
+        "idea.who, position, attract and offer (10 words each)":
+            all(within(idea[key], 10) for key in ("who", "position", "attract", "offer")),
+        "idea.sentence (35 words)": within(idea["sentence"], 35),
+        "alternatives (sentence 35 words, why 15)":
+            all(within(item["sentence"], 35) and within(item["why"], 15) for item in strategy["alternatives"]),
+        "why (40 words)": within(strategy["why"], 40),
+        "positioning (15 words)": within(strategy["positioning"], 15),
+        "barrier.text (12 words)": within(strategy["barrier"]["text"], 12),
+        "mix why (14 words)": all(within(item["why"], 14) for item in strategy["mix"]),
+        "pillars (name two to four words, why 12)":
+            all(2 <= words(item["name"]) <= 4 and within(item["why"], 12) for item in strategy["pillars"]),
+        "focus (segment 8 words, problem and trigger 12)":
+            within(focus["segment"], 8) and within(focus["problem"], 12) and within(focus["trigger"], 12),
+        "focus.objections and focus.where (8 words each)":
+            all(within(item, 8) for item in focus["objections"] + focus["where"]),
+        "offer (what 8 words, why 15, action 6)":
+            within(offer["what"], 8) and within(offer["why"], 15) and within(offer["action"], 6),
+        "ladder (what 8 words, why 12)":
+            all(within(ladder[step]["what"], 8) and within(ladder[step]["why"], 12) for step in ("entry", "core")),
+        "ads.without (12 words)": within(strategy["ads"]["without"], 12),
+    }
+    return [field for field, kept in limits.items() if not kept]
 
 
 def check_limits(strategy: Strategy, brief: dict[str, Any]) -> bool:
-    idea, focus, offer, ladder = strategy["idea"], strategy["focus"], strategy["offer"], strategy["ladder"]
-    return all([
-        all(within(idea[key], 10) for key in ("who", "position", "attract", "offer")), within(idea["sentence"], 35),
-        all(within(item["sentence"], 35) and within(item["why"], 15) for item in strategy["alternatives"]),
-        within(strategy["why"], 40), within(strategy["positioning"], 15), within(strategy["barrier"]["text"], 12),
-        all(within(item["why"], 14) for item in strategy["mix"]),
-        all(2 <= words(item["name"]) <= 4 and within(item["why"], 12) for item in strategy["pillars"]),
-        within(focus["segment"], 8), within(focus["problem"], 12), within(focus["trigger"], 12),
-        all(within(item, 8) for item in focus["objections"] + focus["where"]),
-        within(offer["what"], 8), within(offer["why"], 15), within(offer["action"], 6),
-        all(within(ladder[step]["what"], 8) and within(ladder[step]["why"], 12) for step in ("entry", "core")),
-        within(strategy["ads"]["without"], 12),
-    ])
+    return not over_limit(strategy)
 
 
 def check_shares(strategy: Strategy, brief: dict[str, Any]) -> bool:
