@@ -17,7 +17,7 @@ lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_p
 
 per_device_train_batch_size: 1
 per_device_eval_batch_size: 1
-num_train_epochs: 1.0
+num_train_epochs: 2.0
 gradient_accumulation_steps: 8
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
@@ -38,7 +38,6 @@ save_only_model: true
 logging_steps: 10
 logging_first_step: true
 report_to: none
-num_eval_examples: 0
 
 dataloader_num_workers: 2
 remove_unused_columns: false
