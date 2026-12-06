@@ -13,13 +13,13 @@ from prompt import build_messages, parse_strategy
 
 KEYS = ["idea", "alternatives", "why", "positioning", "barrier", "mix", "pillars", "focus", "offer", "ladder", "funnel",
         "ads", "questions"]
-PER_BRIEF = 2
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("briefs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("candidates", type=Path, nargs="+")
+    parser.add_argument("--per-brief", type=int, default=2)
     args = parser.parse_args()
 
     briefs = {brief["id"]: brief for brief in read_jsonl(args.briefs)}
@@ -31,7 +31,7 @@ if __name__ == "__main__":
                 continue
             answer = json.dumps({key: strategy[key] for key in KEYS}, ensure_ascii=False)
             answers = kept.setdefault(row["brief_id"], [])
-            if len(answers) < PER_BRIEF and all(check_memo(answer, briefs[row["brief_id"]]).values()):
+            if len(answers) < args.per_brief and answer not in answers and all(check_memo(answer, briefs[row["brief_id"]]).values()):
                 answers.append(answer)
     with args.output.open("w") as sink:
         for brief_id, answers in kept.items():
