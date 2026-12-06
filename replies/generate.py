@@ -21,16 +21,18 @@ if __name__ == "__main__":
     parser.add_argument("--api-key")
     parser.add_argument("--posts", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--samples", type=int, default=1)
     parser.add_argument("--workers", type=int, default=32)
     args = parser.parse_args()
 
-    def run(row: dict[str, Any]) -> dict[str, Any]:
-        reply = chat(args.model, build_messages(row["post"]), temperature=0.8, max_tokens=120, seed=args.seed,
+    def run(job: tuple[dict[str, Any], int]) -> dict[str, Any]:
+        row, seed = job
+        reply = chat(args.model, build_messages(row["post"]), temperature=0.8, max_tokens=120, seed=seed,
                      base_url=args.base_url, api_key=args.api_key)
-        return {"id": row["id"], "reply": reply.strip()}
+        return {"id": row["id"], "seed": seed, "reply": reply.strip()}
 
-    rows = [row for row in map_concurrent(run, read_jsonl(args.posts), workers=args.workers) if row]
+    jobs = [(row, seed) for row in read_jsonl(args.posts) for seed in range(args.samples)]
+    rows = [row for row in map_concurrent(run, jobs, workers=args.workers) if row]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
     print(f"{len(rows)} replies")

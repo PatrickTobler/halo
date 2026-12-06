@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Serve a model on vLLM, optionally with a LoRA adapter, and write one reply per eval post.
-#   bash replies/serve_and_generate.sh MODEL POSTS OUTPUT_FILE [ADAPTER]
+#   bash replies/serve_and_generate.sh MODEL POSTS OUTPUT_FILE [ADAPTER]     (SAMPLES=1 by default)
 set -euo pipefail
 model=$1; posts=$2; output=$3; adapter=${4:-}
 here=$(cd "$(dirname "$0")" && pwd)
@@ -18,4 +18,4 @@ until python3 -c "import urllib.request; urllib.request.urlopen('http://localhos
   sleep 5
 done
 python3 "$here/generate.py" --model "$served" --base-url http://localhost:8000/v1 --api-key EMPTY \
-  --posts "$posts" --output "$output"
+  --posts "$posts" --output "$output" --samples "${SAMPLES:-1}"

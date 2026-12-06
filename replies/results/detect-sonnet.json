@@ -1,0 +1,13 @@
+{
+  "posts": 150,
+  "anthropic/claude-sonnet-5.5": {
+    "judged": 150,
+    "fooled": 0,
+    "on_topic": 1
+  },
+  "openai/gpt-5-mini": {
+    "judged": 150,
+    "fooled": 0.2733,
+    "on_topic": 1
+  }
+}
