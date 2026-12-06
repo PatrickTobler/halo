@@ -18,7 +18,7 @@ from llm import chat, map_concurrent
 from prompt import build_messages
 
 TEMPERATURE = 0.7
-MAX_TOKENS = 1500
+MAX_TOKENS = 2000
 
 
 def evaluate(model: str, base_url: str, api_key: str, briefs: list[dict[str, Any]], seed: int,

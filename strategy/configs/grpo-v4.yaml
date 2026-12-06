@@ -1,5 +1,5 @@
 # Offline GRPO round 2: new adapter on the merged v3b model, groups sampled from v3b itself.
-model_name_or_path: /outputs/grpo-v4-merged
+model_name_or_path: /outputs/grpo-v3b-merged
 
 dataset:
 - /strategy/data/grpo-r2.jsonl

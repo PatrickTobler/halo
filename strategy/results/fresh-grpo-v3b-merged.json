@@ -1,0 +1,31 @@
+{
+  "model": "/outputs/grpo-v3b-merged",
+  "briefs": 100,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "mean": {
+    "all_checks": 0.8433,
+    "mean_score": 0.9536,
+    "json": 0.9633,
+    "shape": 0.9567,
+    "limits": 0.9133,
+    "shares": 0.9633,
+    "funnel": 0.9633,
+    "barrier_mix": 0.9633,
+    "core_offer": 0.9633,
+    "competitor": 0.9133,
+    "grounded": 0.9633,
+    "plain_words": 0.95,
+    "questions": 0.96,
+    "ads": 0.96,
+    "alternatives": 0.9633
+  },
+  "per_seed_all_checks": {
+    "0": 0.87,
+    "1": 0.86,
+    "2": 0.8
+  }
+}
