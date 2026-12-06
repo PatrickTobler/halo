@@ -1,14 +1,18 @@
 """Score a model on the held-out briefs with the hard checks.
 
-    python strategy/evaluate.py --model Qwen/Qwen3-4B-Instruct-2507 --base-url "$VLLM_SERVER_URL/v1" \
-        --briefs strategy/eval/briefs.jsonl --seeds 0 1 2 --output /tmp/strategy-eval
+    VLLM_SERVER_URL=http://localhost:8000 python strategy/evaluate.py
+
+Scores the model that the vLLM server at VLLM_SERVER_URL serves, on strategy/eval/briefs.jsonl with seeds 0, 1 and 2.
+--model, --base-url, --briefs, --seeds and --output override the defaults.
 
 Prints one JSON object: the share of memos that pass every check, and the pass rate of each check.
 """
 
 import argparse
 import json
+import os
 import statistics
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +38,16 @@ def evaluate(model: str, base_url: str, api_key: str, briefs: list[dict[str, Any
     return [row for row in rows if row]
 
 
+def server_url() -> str:
+    url = os.environ["VLLM_SERVER_URL"].rstrip("/")
+    return url if url.endswith("/v1") else f"{url}/v1"
+
+
+def served_model(base_url: str) -> str:
+    with urllib.request.urlopen(f"{base_url}/models", timeout=30) as response:
+        return json.load(response)["data"][0]["id"]
+
+
 def summarize(rows: list[dict[str, Any]]) -> dict[str, float]:
     summary = {"all_checks": statistics.mean(all(row["checks"].values()) for row in rows),
                "mean_score": statistics.mean(sum(row["checks"].values()) / len(row["checks"]) for row in rows)}
@@ -43,8 +57,8 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, float]:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--base-url", required=True)
+    parser.add_argument("--model")
+    parser.add_argument("--base-url")
     parser.add_argument("--api-key", default="EMPTY")
     parser.add_argument("--briefs", type=Path, default=Path(__file__).parent / "eval" / "briefs.jsonl")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
@@ -53,6 +67,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
+    args.base_url = args.base_url or server_url()
+    args.model = args.model or served_model(args.base_url)
     briefs = read_jsonl(args.briefs)[:args.limit]
     per_seed = {}
     for seed in args.seeds:

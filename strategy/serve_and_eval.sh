@@ -18,5 +18,5 @@ until python3 -c "import urllib.request; urllib.request.urlopen('http://localhos
   sleep 5
 done
 # shellcheck disable=SC2086
-python3 "$here/evaluate.py" --model "$served" --base-url http://localhost:8000/v1 --briefs "$briefs" \
+VLLM_SERVER_URL=http://localhost:8000 python3 "$here/evaluate.py" ${adapter:+--model tuned} --briefs "$briefs" \
   --output "$output" --seeds ${SEEDS:-0 1 2} ${LIMIT:+--limit $LIMIT}
