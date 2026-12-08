@@ -1,0 +1,18 @@
+{
+  "posts": 248,
+  "google/gemini-3.8-flash": {
+    "judged": 225,
+    "fooled": 0.4933,
+    "on_topic": 0.9156
+  },
+  "openai/gpt-5-mini": {
+    "judged": 248,
+    "fooled": 0.5444,
+    "on_topic": 0.7379
+  },
+  "anthropic/claude-sonnet-5.5": {
+    "judged": 248,
+    "fooled": 0.5282,
+    "on_topic": 0.8266
+  }
+}

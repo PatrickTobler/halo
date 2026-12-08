@@ -1,0 +1,82 @@
+{
+  "model": "/outputs/replies-final",
+  "posts": 248,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "note": "Generated and judged on 352 posts, then cut to the 248 posts that share no text with the training data.",
+  "per_seed": {
+    "0": {
+      "mean_words": 15.9234,
+      "google/gemini-3.8-flash": {
+        "judged": 208,
+        "fooled": 0.3462,
+        "on_topic": 0.9952
+      },
+      "openai/gpt-5-mini": {
+        "judged": 248,
+        "fooled": 0.5403,
+        "on_topic": 0.9597
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "judged": 248,
+        "fooled": 0.3871,
+        "on_topic": 0.9758
+      },
+      "fooled": 0.4245,
+      "on_topic": 0.9769
+    },
+    "1": {
+      "mean_words": 15.2177,
+      "google/gemini-3.8-flash": {
+        "judged": 240,
+        "fooled": 0.3333,
+        "on_topic": 0.9917
+      },
+      "openai/gpt-5-mini": {
+        "judged": 248,
+        "fooled": 0.5161,
+        "on_topic": 0.9758
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "judged": 248,
+        "fooled": 0.3871,
+        "on_topic": 0.9597
+      },
+      "fooled": 0.4122,
+      "on_topic": 0.9757
+    },
+    "2": {
+      "mean_words": 15.5161,
+      "google/gemini-3.8-flash": {
+        "judged": 213,
+        "fooled": 0.3662,
+        "on_topic": 0.9906
+      },
+      "openai/gpt-5-mini": {
+        "judged": 248,
+        "fooled": 0.496,
+        "on_topic": 0.9556
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "judged": 248,
+        "fooled": 0.379,
+        "on_topic": 0.9758
+      },
+      "fooled": 0.4137,
+      "on_topic": 0.974
+    }
+  },
+  "mean": {
+    "fooled": 0.4168,
+    "on_topic": 0.9755,
+    "mean_words": 15.5524
+  },
+  "mean_per_judge": {
+    "google/gemini-3.8-flash": 0.3486,
+    "openai/gpt-5-mini": 0.5175,
+    "anthropic/claude-sonnet-5.5": 0.3844
+  }
+}

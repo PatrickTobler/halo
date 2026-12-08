@@ -1,0 +1,82 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "posts": 248,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "note": "Generated and judged on 352 posts, then cut to the 248 posts that share no text with the training data.",
+  "per_seed": {
+    "0": {
+      "mean_words": 54.3548,
+      "google/gemini-3.8-flash": {
+        "judged": 208,
+        "fooled": 0,
+        "on_topic": 1
+      },
+      "openai/gpt-5-mini": {
+        "judged": 248,
+        "fooled": 0.0887,
+        "on_topic": 1
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "judged": 248,
+        "fooled": 0,
+        "on_topic": 0.9839
+      },
+      "fooled": 0.0296,
+      "on_topic": 0.9946
+    },
+    "1": {
+      "mean_words": 54.375,
+      "google/gemini-3.8-flash": {
+        "judged": 231,
+        "fooled": 0,
+        "on_topic": 0.9957
+      },
+      "openai/gpt-5-mini": {
+        "judged": 248,
+        "fooled": 0.0847,
+        "on_topic": 0.996
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "judged": 248,
+        "fooled": 0,
+        "on_topic": 0.9798
+      },
+      "fooled": 0.0282,
+      "on_topic": 0.9905
+    },
+    "2": {
+      "mean_words": 54.4839,
+      "google/gemini-3.8-flash": {
+        "judged": 232,
+        "fooled": 0,
+        "on_topic": 1
+      },
+      "openai/gpt-5-mini": {
+        "judged": 248,
+        "fooled": 0.0726,
+        "on_topic": 1
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "judged": 248,
+        "fooled": 0,
+        "on_topic": 0.9919
+      },
+      "fooled": 0.0242,
+      "on_topic": 0.9973
+    }
+  },
+  "mean": {
+    "fooled": 0.0273,
+    "on_topic": 0.9941,
+    "mean_words": 54.4046
+  },
+  "mean_per_judge": {
+    "google/gemini-3.8-flash": 0,
+    "openai/gpt-5-mini": 0.082,
+    "anthropic/claude-sonnet-5.5": 0
+  }
+}
