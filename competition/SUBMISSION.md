@@ -11,7 +11,9 @@
 ## What changed and why
 
 `replies/` adds a post-training task to Halo: write a reply to a post on X that does not read as AI. cmo.xyz, a
-marketing agent, needs this because replies written by current models are spotted at once. Qwen3-4B is first
+marketing agent, needs this because replies written by current models are spotted at once. In cmo.xyz the agent
+will pick posts in a founder's field, this model will draft the replies, and the founder approves each one before
+it is posted. Qwen3-4B is first
 trained with Halo SFT on 4,834 real post and reply pairs, then with four rounds of Halo offline GRPO. In each
 round the current model writes six replies per post, judge models try to tell each one from the real reply, and
 that verdict is the reward; short replies and overused openings earn less so that training does not collapse into
